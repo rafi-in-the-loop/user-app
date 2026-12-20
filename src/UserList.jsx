@@ -10,6 +10,7 @@ function UserList() {
     useEffect(() => {
         async function loadUsers() {
             try {
+                setError("");
                 const response = await fetch("http://localhost:3000/users")
                 if (!response.ok) throw new Error(`Request failed - ${response.status}`);
 
@@ -33,6 +34,7 @@ function UserList() {
         if (cleanName == "" || cleanCity == "") return;
 
         try {
+            setError("");
             const response = await fetch("http://localhost:3000/users", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -52,6 +54,7 @@ function UserList() {
 
     async function handleDelete(id) {
         try {
+            setError("");
             const response = await fetch(`http://localhost:3000/users/${id}`, {
                 method: "DELETE"
             });

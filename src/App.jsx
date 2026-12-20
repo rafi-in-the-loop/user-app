@@ -1,6 +1,6 @@
 // import Quote from "./Quote";
 // import Greeting from "./Greeting";
-import UserList from "../UserList";
+import UserList from "./UserList";
 
 function App() {
     const name = "User";
