@@ -6,6 +6,7 @@ function UserList() {
     const [loading, setLoading] = useState(true);
     const [name, setName] = useState("");
     const [city, setCity] = useState("");
+    const [editingId, setEditingId] = useState(null);
 
     useEffect(() => {
         async function loadUsers() {
@@ -31,7 +32,29 @@ function UserList() {
         const cleanName = name.trim();
         const cleanCity = city.trim();
 
-        if (cleanName == "" || cleanCity == "") return;
+        if (cleanName === "" || cleanCity == "") return;
+
+        if (editingId !== null) {
+            setError("")
+            try {
+                const response = await fetch(`http://localhost:3000/users/${editingId}`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name: cleanName, city: cleanCity }),
+                })
+
+                if (!response.ok) throw new Error(`Request failed - ${response.status}`);
+
+                const updated = await response.json()
+                setUsers(users.map((u) => u.id === editingId ? updated : u))
+                setEditingId(null)
+                setName("")
+                setCity("")
+            } catch (err) {
+                setError(err.message)
+            }
+            return;
+        }
 
         try {
             setError("");
@@ -66,6 +89,12 @@ function UserList() {
         }
     }
 
+    function handleEdit(user) {
+        setEditingId(user.id);
+        setName(user.name);
+        setCity(user.city);
+    }
+
     return (
         <div>
             <h2>User list</h2>
@@ -82,7 +111,7 @@ function UserList() {
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                 />
-                <button type="submit">Add</button>
+                <button type="submit">{editingId !== null ? "Save" : "Add"}</button>
             </form>
 
             {error && <p>{error}</p>}
@@ -93,7 +122,7 @@ function UserList() {
                 {users.map((user) => (
                     <li key={user.id}>
                         {user.name} - {user.city}
-                        <button type="button" onClick={() => handleDelete(user.id)}>Delete</button>
+                        <button type="button" onClick={() => handleDelete(user.id)}>Delete</button> <button type="button" onClick={() => handleEdit(user)}>Edit</button>
                     </li>
                 ))}
             </ul>
