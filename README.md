@@ -4,6 +4,13 @@ A React app to manage a list of users: add, edit and delete them.
 
 It talks to the REST API in the [my-api](https://github.com/rafi-in-the-loop/my-api) repository, so start that first.
 
+## Live Demo
+
+- **Frontend:** https://user-app-kappa-snowy.vercel.app
+- **Backend API:** https://my-api-y34t.onrender.com/users
+
+> **Note:** The backend is hosted on Render's free tier, so the first request after inactivity may take up to a minute to wake up. Because SQLite runs on an ephemeral filesystem, data resets to the default sample users on server restart.
+
 ## Features
 
 - Load the user list from the API
