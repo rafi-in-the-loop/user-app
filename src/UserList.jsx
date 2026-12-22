@@ -34,7 +34,7 @@ function UserList() {
         const cleanName = name.trim();
         const cleanCity = city.trim();
 
-        if (cleanName === "" || cleanCity == "") return;
+        if (cleanName === "" || cleanCity === "") return;
 
         if (editingId !== null) {
             setError("")
@@ -86,6 +86,10 @@ function UserList() {
             if (!response.ok) throw new Error(`Request failed - ${response.status}`)
 
             setUsers(users.filter((user) => user.id !== id));
+
+            if (editingId === id) {
+                handleCancel();
+            }
         } catch (err) {
             setError(err.message);
         }
@@ -95,6 +99,13 @@ function UserList() {
         setEditingId(user.id);
         setName(user.name);
         setCity(user.city);
+    }
+
+    function handleCancel() {
+        setEditingId(null);
+        setName("");
+        setCity("");
+        setError("");
     }
 
     return (
@@ -114,10 +125,16 @@ function UserList() {
                     onChange={(e) => setCity(e.target.value)}
                 />
                 <button type="submit">{editingId !== null ? "Save" : "Add"}</button>
+
+                {editingId !== null && (
+                    <button type="button" onClick={handleCancel}>
+                        Cancel
+                    </button>
+                )}
             </form>
 
             {error && <p>{error}</p>}
-            {loading && <p>Loading...</p>}
+            {loading && <p>Loading users... (first load may take up to a minute)</p>}
             {!loading && !error && users.length === 0 && <p>No users found</p>}
 
             <ul>
