@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
 function UserList() {
     const [users, setUsers] = useState([]);
     const [error, setError] = useState("");
@@ -12,7 +14,7 @@ function UserList() {
         async function loadUsers() {
             try {
                 setError("");
-                const response = await fetch("http://localhost:3000/users")
+                const response = await fetch(`${API_URL}/users`)
                 if (!response.ok) throw new Error(`Request failed - ${response.status}`);
 
                 const data = await response.json()
@@ -37,7 +39,7 @@ function UserList() {
         if (editingId !== null) {
             setError("")
             try {
-                const response = await fetch(`http://localhost:3000/users/${editingId}`, {
+                const response = await fetch(`${API_URL}/users/${editingId}`, {
                     method: "PUT",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ name: cleanName, city: cleanCity }),
@@ -58,7 +60,7 @@ function UserList() {
 
         try {
             setError("");
-            const response = await fetch("http://localhost:3000/users", {
+            const response = await fetch(`${API_URL}/users`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ name: cleanName, city: cleanCity }),
@@ -78,7 +80,7 @@ function UserList() {
     async function handleDelete(id) {
         try {
             setError("");
-            const response = await fetch(`http://localhost:3000/users/${id}`, {
+            const response = await fetch(`${API_URL}/users/${id}`, {
                 method: "DELETE"
             });
             if (!response.ok) throw new Error(`Request failed - ${response.status}`)
