@@ -1,16 +1,54 @@
-# React + Vite
+# User App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React app to manage a list of users: add, edit and delete them.
 
-Currently, two official plugins are available:
+It talks to the REST API in the [my-api](https://github.com/rafi-in-the-loop/my-api) repository, so start that first.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Load the user list from the API
+- Add a new user with a form
+- Edit a user using the same form (the button changes from Add to Save)
+- Delete a user
+- Loading, error and empty states
+- Blocks empty or space-only names and cities
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run Locally
 
-## Expanding the ESLint configuration
+1. Start the API (see the my-api README). It must run on `http://localhost:3000`.
+2. Then:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+git clone https://github.com/rafi-in-the-loop/user-app.git
+cd user-app
+npm install
+npm run dev
+```
+
+Open the address shown in the terminal (usually `http://localhost:5173`).
+
+## Built With
+
+- React
+- Vite
+- JavaScript
+
+## What I Learned
+
+- Keeping data in state with `useState` and loading it with `useEffect`
+- Controlled form inputs (`value` and `onChange`)
+- Updating lists without changing the old array: `map` for edit, `filter` for delete, spread for add
+- Using a `key` when rendering lists
+- Handling loading and error states, and checking `response.ok`
+- Reusing one form for both create and update with an `editingId` state
+
+## AI Assistance
+
+I wrote the React code myself, with hints and some direct fixes from AI, and fixed the bugs I found while testing.
+
+## Future Improvements
+
+- Move the API address into an environment variable
+- Split the form and the list into separate components
+- Add a Cancel button while editing
+- Deploy the app
