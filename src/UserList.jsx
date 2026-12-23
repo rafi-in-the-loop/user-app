@@ -127,7 +127,7 @@ function UserList() {
                 <button type="submit">{editingId !== null ? "Save" : "Add"}</button>
 
                 {editingId !== null && (
-                    <button type="button" onClick={handleCancel}>
+                    <button type="button" className="secondary" onClick={handleCancel}>
                         Cancel
                     </button>
                 )}
@@ -140,8 +140,9 @@ function UserList() {
             <ul>
                 {users.map((user) => (
                     <li key={user.id}>
-                        {user.name} - {user.city}
-                        <button type="button" onClick={() => handleDelete(user.id)}>Delete</button> <button type="button" onClick={() => handleEdit(user)}>Edit</button>
+                        <span>{user.name} - {user.city}</span>
+                        <button type="button" className="danger" onClick={() => handleDelete(user.id)}>Delete</button>
+                        <button type="button" className="secondary" onClick={() => handleEdit(user)}>Edit</button>
                     </li>
                 ))}
             </ul>
